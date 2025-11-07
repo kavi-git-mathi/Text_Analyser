@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Analyzer Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-chart-bar"></i> Text Analyzer Pro</h1>
+            <p>Analyze your text with powerful statistics and insights</p>
+        </header>
+
+        <div class="main-content">
+            <div class="input-section">
+                <div class="form-group">
+                    <label for="textInput">
+                        <i class="fas fa-pencil-alt"></i> Enter your text below:
+                    </label>
+                    <textarea 
+                        id="textInput" 
+                        placeholder="Type or paste your text here... You can enter multiple lines, paragraphs, or any text content you want to analyze."
+                        rows="8"
+                    ></textarea>
+                </div>
+                
+                <div class="button-group">
+                    <button id="analyzeBtn" class="btn btn-primary">
+                        <i class="fas fa-search"></i> Analyze Text
+                    </button>
+                    <button id="clearBtn" class="btn btn-secondary">
+                        <i class="fas fa-broom"></i> Clear
+                    </button>
+                    <button id="sampleBtn" class="btn btn-outline">
+                        <i class="fas fa-magic"></i> Load Sample
+                    </button>
+                </div>
+            </div>
+
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Analyzing your text...</p>
+            </div>
+
+            <div id="results" class="results-section hidden">
+                <h2><i class="fas fa-chart-pie"></i> Analysis Results</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-font"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="wordCount">0</h3>
+                            <p>Words</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-text-height"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="charCountWithSpaces">0</h3>
+                            <p>Characters (with spaces)</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-text-width"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="charCountWithoutSpaces">0</h3>
+                            <p>Characters (without spaces)</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-space-shuttle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="spaceCount">0</h3>
+                            <p>Spaces</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-paragraph"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="lineCount">0</h3>
+                            <p>Lines</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-sentence"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="sentenceCount">0</h3>
+                            <p>Sentences</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-align-left"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="paragraphCount">0</h3>
+                            <p>Paragraphs</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="readingTime">0</h3>
+                            <p>Minutes to read</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="error" class="error-message hidden">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span id="errorText">An error occurred while analyzing the text.</span>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>Built with <i class="fas fa-heart"></i> using Node.js & Express</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
